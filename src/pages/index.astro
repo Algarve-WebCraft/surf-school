@@ -1,0 +1,264 @@
+---
+import Home from "../components/pages/Home.astro";
+
+const copy = {
+  meta: {
+    title: "Esquina Surf School, surf lessons in Vila do Bispo, Algarve",
+    description:
+      "Small-group surf lessons from Vila do Bispo. We check the swell and wind each day and take you to the west coast or Sagres, wherever it's working.",
+  },
+  hero: {
+    h1Top: "surf lessons in the Algarve",
+    h1Bottom: "(on the right beach)",
+    subline:
+      "Small groups from Vila do Bispo. Every evening we check the swell and wind forecast and pick the next day's beach, on the west coast or round Sagres, whichever suits your level.",
+    button: "book a lesson",
+    link: "see prices",
+    noteOne: {
+      lead: "you'll get a WhatsApp",
+      text: "the evening before with the beach and the time we pick you up in Vila do Bispo.",
+    },
+    noteTwo: {
+      lead: "qualified coaches.",
+      text: "Every one of us holds the IPDJ coaching licence that Portuguese law asks of anyone who teaches surfing.",
+    },
+  },
+  pick: {
+    heading: "(how we pick the beach)",
+    intro:
+      "Vila do Bispo is right where the coast turns a corner. The beaches west of us face the Atlantic and get swell almost every day. Most of the beaches round Sagres face south, so they need a bigger swell, but they stay clean when the north wind blows. So we choose the side that suits the day and your level.",
+    mapLabel:
+      "A hand-drawn sketch map of the coast around Vila do Bispo: Bordeira, Amado and Cordoama on the west coast, Cabo de São Vicente at the corner, and Beliche, Tonel, Mareta and Zavial around Sagres.",
+    atlantic: "Atlantic",
+    us: "us",
+    tagsLabel: "Beaches that work",
+    steps: [
+      {
+        title: "small north-west swell, east wind in the morning",
+        text: "We go west. The wind blows off the land there, so the waves stay clean. Amado for most groups, Cordoama if you're already riding green waves.",
+      },
+      {
+        title: "big north-west swell, strong north wind",
+        text: "The west is too big and the wind's blowing onshore, so we go round to Sagres. Tonel and Zavial get the most swell, Beliche and Mareta less. When Tonel is too heavy for beginners, we take them to Zavial.",
+      },
+      {
+        title: "strong north wind, swell not too big",
+        text: "We stay west and look for shelter. Amado has a little more cover from the north wind than Bordeira, and it still gets the swell.",
+      },
+      {
+        title: "tiny summer swell",
+        text: "Bordeira picks up swell when everywhere else is too small, so that's usually where we are. Tonel is the other option.",
+      },
+      {
+        title: "swell from the south or south-east, with the Levante",
+        text: "The Levante is the east wind on the south coast. With a swell from the south, the south-facing beaches are the ones that work, so we surf Zavial or Mareta. It's rare in summer.",
+      },
+    ],
+  },
+  beaches: {
+    heading: "the seven beaches we use",
+    line: "Three on the west coast, four around Sagres.",
+    labels: { worksOn: "works on", cleanWhen: "clean when", watchOut: "watch out for" },
+    groups: [
+      {
+        label: "west coast",
+        beaches: [
+          {
+            id: "bordeira",
+            name: "Praia da Bordeira",
+            tags: ["beginners on small days", "experienced surfers on bigger days"],
+            text: "A long beach with lots of peaks and a left at the cliffs. It finds swell when everything else is too small, so it's our usual summer beach.",
+            worksOn: "north-west to north swell",
+            cleanWhen: "the wind is from the east",
+            watchOut: "rips that pull north, and the rivermouth",
+            alt: "Praia da Bordeira from above: a long beach with lines of waves, dunes and an ochre headland.",
+          },
+          {
+            id: "amado",
+            name: "Praia do Amado",
+            tags: ["all levels"],
+            text: "Sandbanks that move around and A-frame peaks. It has a bit more shelter from the north wind than Bordeira. It's popular with surf schools and gets busy.",
+            worksOn: "south-west to north-west swell",
+            cleanWhen: "the wind is from the east",
+            watchOut: "rocks among the sand, and crowds",
+            alt: "Praia do Amado from above, with a stream crossing the sand and surfers in the shore-break.",
+          },
+          {
+            id: "cordoama",
+            name: "Praia da Cordoama",
+            tags: ["intermediates"],
+            text: "More than a kilometre of sand with peaks all along it. It pulls in swell like a magnet but has no shelter from the wind, and it's best from mid to high tide.",
+            worksOn: "north-west swell",
+            cleanWhen: "the wind is from the east",
+            watchOut: "hidden rocks, rips and undertow",
+          },
+        ],
+      },
+      {
+        label: "around Sagres",
+        beaches: [
+          {
+            id: "tonel",
+            name: "Praia do Tonel",
+            tags: ["beginners on small and medium days", "intermediates in winter"],
+            text: "The town beach under the fortress, on the west side of the Sagres point. It works at any tide and you can walk there from the centre.",
+            worksOn: "west and north-west swell",
+            cleanWhen: "the wind is from the north-east",
+            watchOut: "power on bigger days",
+            alt: "Small waves at Praia do Tonel at dusk, with a few surfers in the water.",
+          },
+          {
+            id: "beliche",
+            name: "Praia do Beliche",
+            tags: ["intermediates"],
+            text: "A beach under the cliffs between Sagres and the cape, down a steep path. It's well sheltered from a strong north wind.",
+            worksOn: "a big north-west swell, or a south swell of 2 m or more",
+            cleanWhen: "the wind is from the north",
+            watchOut: "the wedge, which isn't for beginners",
+          },
+          {
+            id: "mareta",
+            name: "Praia da Mareta",
+            tags: ["beginners"],
+            text: "The bay in Sagres facing south, the most sheltered beach in town, with a café, toilets and lifeguards in summer.",
+            worksOn: "a south or south-east swell, or a north-west one over 2 m",
+            cleanWhen: "the wind is from the north",
+            watchOut: "flat days: on a north-west swell it needs over 2 m to break at all",
+          },
+          {
+            id: "zavial",
+            name: "Praia do Zavial",
+            tags: ["beginners and improvers", "advanced surfers on the point when it's big"],
+            text: "East of Sagres, a beach break with a right-hander under the cliffs. It's where we bring beginners when a big west swell makes Tonel too heavy.",
+            worksOn: "south-west to south swell, or west to north-west over 1.5 m",
+            cleanWhen: "the wind is from the north",
+            watchOut: "the power of the right when it's big",
+            alt: "Three surfers on a breaking wave in front of an ochre cliff at Praia do Zavial.",
+          },
+        ],
+      },
+    ],
+  },
+  prices: {
+    heading: "(lessons and prices)",
+    rows: [
+      {
+        name: "group lesson",
+        details: "2 hours, up to 6 per coach, the Portuguese Surfing Federation's ratio for beginners",
+        price: "€55",
+        per: "per person",
+      },
+      {
+        name: "5-lesson course",
+        details: "five 2-hour lessons in a week, with the same coach",
+        price: "€240",
+        per: "per person",
+        note: "that's €48 a lesson",
+      },
+      { name: "private lesson", details: "2 hours, you and a coach", price: "€150" },
+    ],
+    included: "Always included: board, wetsuit, leash, insurance and the drive from Vila do Bispo.",
+    button: "book a lesson",
+    vanAlt: "Surfboards strapped to the roof of a car.",
+  },
+  year: {
+    heading: "(the year in the water)",
+    stripTitle: "sea temperature at Sagres, °C",
+    months: ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"],
+    decimal: ".",
+    stripNote:
+      "Monthly averages. Two climate datasets disagree by up to 1.5 °C, so these are ranges. The west coast is colder in summer: at Aljezur the sea can be 16–19 °C even in August.",
+    seasons: [
+      {
+        months: "jun–sep",
+        pull: "small waves, good for first-timers",
+        text: "The smallest swells of the year. The west coast can still have 2–4 ft waves while the south coast is often flat. From July you'll be in a 3/2 wetsuit.",
+      },
+      {
+        months: "sep–nov",
+        pull: "clean swell from the north-west",
+        text: "Steady, clean swell, the best time for improvers and intermediates. Autumn is often called the best time of year here.",
+      },
+      {
+        months: "dec–feb",
+        pull: "the big months",
+        text: "The biggest swells. The west coast is for intermediates and up, and beginners surf the south coast and around Sagres. We have boots, hoods and gloves if you feel the cold.",
+      },
+      {
+        months: "mar–may",
+        pull: "medium swell, lighter wind",
+        text: "A good time to come back and improve.",
+      },
+    ],
+    seasonLine: "The official bathing season on all seven beaches runs from 1 June to 30 September.",
+    smallPrint: "Wetsuit advice is what's typical here, not an official guide.",
+  },
+  band: {
+    lead: "first time on a board?",
+    rest: "start with a group lesson",
+    button: "book a lesson",
+    sticker: "Vila do Bispo, between two coasts ✶ ",
+  },
+  questions: {
+    heading: "(questions)",
+    items: [
+      {
+        question: "Which beach will we go to?",
+        answer:
+          "We decide the evening before from the swell and wind forecast, then message you the beach and the pick-up time. It's almost always one of the seven above.",
+      },
+      {
+        question: "Is the water cold?",
+        answer:
+          "The sea at Sagres averages about 15–17 °C in winter and 19–21 °C in late summer, and the west coast stays colder in summer. You'll have a wetsuit for the month, and boots, hood and gloves in winter if you want them.",
+      },
+      {
+        question: "What happens if the sea is too big?",
+        answer:
+          "We never run a lesson when IPMA has a sea warning out. Usually there's a sheltered beach round the corner, and if there isn't, we move your lesson to another day or give your money back.",
+      },
+      {
+        question: "What do the beach flags mean?",
+        answer:
+          "Green: you can swim. Yellow: stay at the water's edge, no swimming. Red: don't go in. Black and white checks: no lifeguard on duty right now. A red flag over a yellow one marks the area the lifeguards watch.",
+      },
+      {
+        question: "What should I bring?",
+        answer: "Swimwear to go under the wetsuit, a towel, sun cream and water. We bring everything else.",
+      },
+    ],
+  },
+  book: {
+    word: "book",
+    wordWidth: 2.19,
+    emailLabel: "email",
+    meetLabel: "meet us",
+    hours: "We answer every day, 9:00 to 19:00.",
+    intro: "Tell us when you're here and we'll confirm the beach, the time and how to pay.",
+    fields: {
+      name: "Your name",
+      email: "Email",
+      phone: "Phone or WhatsApp (optional)",
+      lesson: "Lesson",
+      lessonPlaceholder: "choose a lesson",
+      level: "Have you surfed before?",
+      people: "How many of you?",
+      days: "Which days are you here?",
+      message: "Anything we should know? (optional)",
+    },
+    lessons: ["group lesson", "5-lesson course", "private lesson"],
+    levels: ["never", "a few times in the whitewater", "I ride green waves"],
+    button: "send booking request",
+    errors: {
+      name: "Please add your name.",
+      email: "Please add an email we can reply to.",
+      days: "Please tell us which days you're here.",
+      lesson: "Please choose a lesson.",
+    },
+    note: "No payment now. We'll reply within a day.",
+  },
+  sticky: "book a lesson",
+};
+---
+
+<Home copy={copy} />

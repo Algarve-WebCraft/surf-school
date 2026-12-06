@@ -1,0 +1,1564 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Doodle from "../Doodle.astro";
+import CoastMap from "../CoastMap.astro";
+import BeachRow from "../BeachRow.astro";
+import { school } from "../../data/school.js";
+import beachBordeira from "../../assets/images/beach-bordeira.jpg";
+import beachAmado from "../../assets/images/beach-amado.jpg";
+import beachTonel from "../../assets/images/beach-tonel.jpg";
+import beachZavial from "../../assets/images/beach-zavial.jpg";
+import boardsVan from "../../assets/images/boards-van.jpg";
+
+const { copy } = Astro.props;
+
+const beachPhotos = {
+  bordeira: { image: beachBordeira, crop: "upper" },
+  amado: { image: beachAmado },
+  tonel: { image: beachTonel, crop: "lower" },
+  zavial: { image: beachZavial },
+};
+
+const beachNames = {
+  bordeira: "Bordeira",
+  amado: "Amado",
+  cordoama: "Cordoama",
+  beliche: "Beliche",
+  tonel: "Tonel",
+  mareta: "Mareta",
+  zavial: "Zavial",
+};
+
+const callStates = [
+  { beaches: ["amado", "cordoama"], wind: "e", swell: "nw-small" },
+  { beaches: ["tonel", "zavial", "beliche", "mareta"], heavy: ["zavial", "mareta"], wind: "n", swell: "nw-big" },
+  { beaches: ["amado"], wind: "n", swell: "nw-medium" },
+  { beaches: ["bordeira", "tonel"], wind: "", swell: "nw-small" },
+  { beaches: ["zavial", "mareta"], wind: "e", swell: "s" },
+];
+
+const seaTemps = [
+  [15, 17],
+  [15, 16],
+  [15, 16],
+  [15.5, 17],
+  [16, 18],
+  [17.5, 20],
+  [18.5, 20],
+  [19, 21],
+  [20, 21],
+  [19, 21],
+  [17, 19],
+  [16, 18],
+];
+const tempMin = 14;
+const tempRange = 8;
+
+const waveSizes = ["small", "medium", "big", "medium"];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  name: school.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: school.street,
+    postalCode: school.postcode,
+    addressLocality: school.town,
+    addressCountry: "PT",
+  },
+  telephone: school.whatsapp,
+  ...(Astro.site && { url: Astro.site.href }),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  priceRange: "€55–€240",
+};
+---
+
+<BaseLayout
+  bodyClass="home"
+  pageTitle={copy.meta.title}
+  pageDescription={copy.meta.description}
+  structuredData={structuredData}
+>
+  <section id="skip-link" class="hero-section" aria-labelledby="hero-heading">
+    <div class="wrapper wrapper--wide hero__container">
+      <div class="hero__heading-container">
+        <Doodle name="sun" class="hero__sun" draw />
+        <Doodle name="windsock" class="hero__windsock" draw />
+        <h1 id="hero-heading">
+          <span>{copy.hero.h1Top}</span>
+          <span class="hero__line">
+            {copy.hero.h1Bottom}
+            <Doodle name="underline" class="hero__underline" />
+          </span>
+        </h1>
+      </div>
+
+      <p class="hero__subline">{copy.hero.subline}</p>
+
+      <div class="hero__actions-container">
+        <a class="cmp-main-btn" href="#book" data-hero-button>
+          {copy.hero.button}
+        </a>
+        <a class="hero__link" href="#prices">
+          {copy.hero.link}
+        </a>
+      </div>
+
+      <div class="hero__notes-container">
+        <p class="hero__note hero__note--low">
+          <span class="cmp-hand-text">{copy.hero.noteOne.lead}</span>
+          {copy.hero.noteOne.text}
+          <Doodle name="arrow" class="hero__arrow" draw />
+        </p>
+        <p class="hero__note hero__note--high">
+          <span class="cmp-hand-text">{copy.hero.noteTwo.lead}</span>
+          {copy.hero.noteTwo.text}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pick" class="pick-section cmp-main-section" aria-labelledby="pick-heading">
+    <div class="wrapper wrapper--wide">
+      <div class="pick__header-container">
+        <h2 id="pick-heading" class="cmp-main-heading" data-animate="slide-up">
+          {copy.pick.heading}
+        </h2>
+        <p data-animate="fade-in">{copy.pick.intro}</p>
+      </div>
+
+      <div class="pick__call-container">
+        <div class="pick__map-container">
+          <CoastMap label={copy.pick.mapLabel} atlantic={copy.pick.atlantic} us={copy.pick.us} />
+        </div>
+
+        <ol class="pick__steps-container">
+          {copy.pick.steps.map((step, index) => (
+            <li
+              class="pick__step-card"
+              data-call-step
+              data-beaches={callStates[index].beaches.join(" ")}
+              data-heavy={callStates[index].heavy?.join(" ")}
+              data-wind={callStates[index].wind}
+              data-swell={callStates[index].swell}
+            >
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <ul aria-label={copy.pick.tagsLabel}>
+                {callStates[index].beaches.map((beach) => (
+                  <li class="cmp-tag">{beachNames[beach]}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="beaches" class="beaches-section cmp-main-section" aria-labelledby="beaches-heading">
+    <div class="wrapper wrapper--wide beaches__header-container">
+      <h2 id="beaches-heading" class="cmp-main-heading" data-animate="slide-up">
+        <span class="beaches__asterisk" aria-hidden="true">
+          *
+        </span>
+        {copy.beaches.heading}
+      </h2>
+      <p data-animate="fade-in">{copy.beaches.line}</p>
+    </div>
+
+    {copy.beaches.groups.map((group) => (
+      <div class="beaches__group-container">
+        <div class="wrapper wrapper--wide">
+          <h3 class="cmp-hand-text">
+            {group.label}
+            <Doodle name="cornerArrow" class="beaches__corner-arrow" draw />
+          </h3>
+        </div>
+        <div class="beaches__rows-container" data-animate-group data-animate-stagger="0.08">
+          {group.beaches.map((beach) => (
+            <BeachRow
+              beach={beach}
+              labels={copy.beaches.labels}
+              image={beachPhotos[beach.id]?.image}
+              crop={beachPhotos[beach.id]?.crop}
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="prices" class="prices-section cmp-main-section" aria-labelledby="prices-heading">
+    <div class="wrapper wrapper--wide">
+      <h2 id="prices-heading" class="cmp-main-heading" data-animate="slide-up">
+        {copy.prices.heading}
+      </h2>
+
+      <div class="prices__layout-container">
+        <div class="prices-card" data-animate="slide-left">
+          {copy.prices.rows.map((row, index) => (
+            <div class:list={["prices-card__row", { "prices-card__row--punched": index === 1 }]}>
+              {index === 1 && (
+                <ul class="prices-card__holes" aria-hidden="true">
+                  {Array.from({ length: 5 }, () => (
+                    <li />
+                  ))}
+                </ul>
+              )}
+              <div class="prices-card__text-container">
+                <h3>{row.name}</h3>
+                <p>{row.details}</p>
+              </div>
+              <p class="prices-card__price">
+                <span class="prices-card__amount">
+                  {row.price}
+                  {index === 1 && <Doodle name="loop" class="prices-card__loop" draw />}
+                </span>
+                {row.per && <span class="prices-card__per">{row.per}</span>}
+                {row.note && <span class="cmp-hand-text prices-card__note">{row.note}</span>}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="prices__footer-container">
+          <div class="prices__included-container">
+            <p data-animate="fade-in">{copy.prices.included}</p>
+            <a class="cmp-main-btn" href="#book">
+              {copy.prices.button}
+            </a>
+          </div>
+          <div class="prices__snapshot">
+            <Image src={boardsVan} alt={copy.prices.vanAlt} format="webp" layout="constrained" width={520} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="year-section cmp-main-section" aria-labelledby="year-heading">
+    <div class="wrapper wrapper--wide">
+      <h2 id="year-heading" class="cmp-main-heading" data-animate="slide-up">
+        {copy.year.heading}
+      </h2>
+
+      <figure class="year__chart" data-animate="fade-in">
+        <figcaption>{copy.year.stripTitle}</figcaption>
+        <ol>
+          {seaTemps.map(([low, high], index) => (
+            <li style={`--low: ${(low - tempMin) / tempRange}; --high: ${(high - tempMin) / tempRange}`}>
+              <span class="year__month">{copy.year.months[index]}</span>
+              <span class="year__track">
+                <span class="year__bar">
+                  <span class="year__value">
+                    {String(low).replace(".", copy.year.decimal)}–{String(high).replace(".", copy.year.decimal)}
+                  </span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="year__chart-note">{copy.year.stripNote}</p>
+      </figure>
+
+      <ul class="year__seasons-container" data-animate-group data-animate-stagger="0.12">
+        {copy.year.seasons.map((season, index) => (
+          <li data-animate="slide-up">
+            <Doodle name="wave" class={`year__wave year__wave--${waveSizes[index]}`} draw />
+            <h3>{season.months}</h3>
+            <p class="cmp-pull-text">{season.pull}</p>
+            <p>{season.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="year__season-line">{copy.year.seasonLine}</p>
+      <p class="year__small-print">{copy.year.smallPrint}</p>
+    </div>
+  </section>
+
+  <section class="band-section" aria-labelledby="band-heading">
+    <div class="band__sticker" aria-hidden="true">
+      <svg viewBox="0 0 160 160">
+        <defs>
+          <path id="band-sticker-circle" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1 -116 0"></path>
+        </defs>
+        <text>
+          <textPath href="#band-sticker-circle">{copy.band.sticker}</textPath>
+        </text>
+      </svg>
+      <Doodle name="surfboard" class="band__sticker-board" />
+    </div>
+    <div class="wrapper wrapper--wide band__container">
+      <h2 id="band-heading">
+        <span class="band__underlined">
+          {copy.band.lead}
+          <Doodle name="wavy" class="band__wavy" draw />
+        </span>{" "}
+        {copy.band.rest}
+      </h2>
+      <Doodle name="arrow" class="band__arrow" draw />
+      <a class="cmp-main-btn band__button" href="#book">
+        {copy.band.button}
+      </a>
+    </div>
+  </section>
+
+  <section id="questions" class="questions-section cmp-main-section" aria-labelledby="questions-heading">
+    <div class="wrapper wrapper--wide questions__container">
+      <h2 id="questions-heading" class="cmp-main-heading" data-animate="slide-up">
+        {copy.questions.heading}
+      </h2>
+      <div class="questions__list-container" data-animate-group data-animate-stagger="0.08">
+        {copy.questions.items.map((item) => (
+          <details data-animate="slide-up">
+            <summary>
+              <span>{item.question}</span>
+              <span class="questions__icon" aria-hidden="true" />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="book"
+    class="book-section"
+    aria-labelledby="book-heading"
+    style={`--giant-width: ${copy.book.wordWidth}`}
+  >
+    <div class="wrapper wrapper--wide">
+      <h2 id="book-heading" class="book__word">
+        {copy.book.word}
+      </h2>
+
+      <div class="book__container">
+        <div class="book__contacts-container">
+          <div>
+            <p class="cmp-tag">WhatsApp</p>
+            <a class="book__whatsapp" href={school.whatsappHref} target="_blank" rel="noopener noreferrer">
+              {school.whatsapp}
+              <Doodle name="loopWide" class="book__whatsapp-loop" draw />
+            </a>
+          </div>
+          <div>
+            <p class="cmp-tag">{copy.book.emailLabel}</p>
+            <a href={`mailto:${school.email}`}>{school.email}</a>
+          </div>
+          <div>
+            <p class="cmp-tag">{copy.book.meetLabel}</p>
+            <p>
+              {school.street}, {school.postcode} {school.town}
+            </p>
+          </div>
+          <p>{copy.book.hours}</p>
+        </div>
+
+        <div class="book__panel">
+          <Doodle name="surfboard" class="book__board" draw />
+          <p class="book__intro">{copy.book.intro}</p>
+          <form
+            class="book__form"
+            name="booking"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            data-astro-reload
+          >
+            <input type="hidden" name="form-name" value="booking" />
+            <p class="visually-hidden">
+              <label>
+                Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" />
+              </label>
+            </p>
+
+            <label>
+              <span>{copy.book.fields.name}</span>
+              <input type="text" name="name" autocomplete="name" required data-error={copy.book.errors.name} />
+            </label>
+            <label>
+              <span>{copy.book.fields.email}</span>
+              <input type="email" name="email" autocomplete="email" required data-error={copy.book.errors.email} />
+            </label>
+            <label>
+              <span>{copy.book.fields.phone}</span>
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+            <label>
+              <span>{copy.book.fields.lesson}</span>
+              <select name="lesson" required data-error={copy.book.errors.lesson}>
+                <option value="">{copy.book.fields.lessonPlaceholder}</option>
+                {copy.book.lessons.map((lesson) => (
+                  <option value={lesson}>{lesson}</option>
+                ))}
+              </select>
+            </label>
+            <fieldset>
+              <legend>{copy.book.fields.level}</legend>
+              {copy.book.levels.map((level) => (
+                <label class="book__radio">
+                  <input type="radio" name="level" value={level} />
+                  <span>{level}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div class="book__pair-container">
+              <label>
+                <span>{copy.book.fields.people}</span>
+                <input type="number" name="people" min="1" max="6" value="1" />
+              </label>
+              <label>
+                <span>{copy.book.fields.days}</span>
+                <input type="text" name="days" required data-error={copy.book.errors.days} />
+              </label>
+            </div>
+            <label>
+              <span>{copy.book.fields.message}</span>
+              <textarea name="message" rows="4"></textarea>
+            </label>
+
+            <button class="cmp-main-btn book__submit" type="submit">
+              {copy.book.button}
+            </button>
+            <p class="book__note">{copy.book.note}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="cmp-main-btn book-sticky" href="#book" tabindex="-1" aria-hidden="true">
+    {copy.sticky}
+  </a>
+</BaseLayout>
+
+<script>
+  import { gsapOpeningHomeAnimations } from "@scripts/gsapHomeAnimations.js";
+  import "@scripts/doodles.js";
+
+  let stickyObserver;
+
+  document.addEventListener("astro:page-load", () => {
+    gsapOpeningHomeAnimations();
+    initStickyBooking();
+    initBookingValidation();
+  });
+
+  function initStickyBooking() {
+    stickyObserver?.disconnect();
+
+    const sticky = document.querySelector(".book-sticky");
+    const heroButton = document.querySelector("[data-hero-button]");
+    const book = document.querySelector("#book");
+    if (!sticky || !heroButton || !book) return;
+
+    let pastHero = false;
+    let onBook = false;
+
+    stickyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === heroButton) pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        if (entry.target === book) onBook = entry.isIntersecting;
+      });
+
+      const isShown = pastHero && !onBook;
+      sticky.classList.toggle("is-shown", isShown);
+      sticky.toggleAttribute("aria-hidden", !isShown);
+      sticky.tabIndex = isShown ? 0 : -1;
+    });
+
+    stickyObserver.observe(heroButton);
+    stickyObserver.observe(book);
+  }
+
+  function initBookingValidation() {
+    document.querySelectorAll(".book__form [data-error]").forEach((field) => {
+      field.addEventListener("invalid", () =>
+        field.setCustomValidity(field.validity.valueMissing || field.validity.typeMismatch ? field.dataset.error : ""),
+      );
+      field.addEventListener("input", () => field.setCustomValidity(""));
+      field.addEventListener("change", () => field.setCustomValidity(""));
+    });
+  }
+</script>
+
+<style>
+  .hero-section {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(4rem, 8vw, 7rem);
+
+    .hero__container {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .hero__heading-container {
+      position: relative;
+      padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    h1 {
+      display: grid;
+      font-family: var(--ff-cabinet);
+      font-size: clamp(var(--fs-44), 7.6vw, var(--fs-108));
+      font-weight: var(--fw-extrabold);
+      line-height: var(--lh-095);
+      letter-spacing: var(--ls-neg-2);
+    }
+
+    .hero__line {
+      position: relative;
+      justify-self: center;
+    }
+
+    .hero__underline {
+      position: absolute;
+      left: -2%;
+      top: 96%;
+      width: 104%;
+      color: var(--clr-signal-10);
+    }
+
+    .hero__sun {
+      position: absolute;
+      top: 0;
+      left: 4%;
+      width: clamp(3.5rem, 6vw, 6rem);
+      color: var(--clr-ink-10);
+    }
+
+    .hero__windsock {
+      position: absolute;
+      top: 0.5rem;
+      right: 2%;
+      width: clamp(4rem, 7vw, 7rem);
+      color: var(--clr-ink-10);
+    }
+
+    .hero__subline {
+      max-width: 52ch;
+      margin-top: clamp(4rem, 7.5vw, 6.5rem);
+      font-size: var(--fs-18);
+    }
+
+    .hero__actions-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .hero__link {
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-20);
+      font-weight: var(--fw-medium);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        text-decoration-color: var(--clr-signal-10);
+      }
+    }
+
+    .hero__notes-container {
+      display: grid;
+      gap: 1.75rem;
+      width: 100%;
+      margin-top: 3rem;
+      text-align: left;
+
+      @media (width > 62.5rem) {
+        display: contents;
+      }
+    }
+
+    .hero__note {
+      position: relative;
+      max-width: 30ch;
+      font-size: var(--fs-16);
+
+      @media (width > 62.5rem) {
+        position: absolute;
+      }
+
+      .cmp-hand-text {
+        display: block;
+        margin-bottom: 0.2rem;
+
+        &::before {
+          content: "";
+          display: inline-block;
+          width: 0.6rem;
+          height: 0.6rem;
+          margin-right: 0.45rem;
+          border-radius: 50%;
+          background-color: var(--clr-signal-10);
+          vertical-align: 0.1em;
+        }
+      }
+    }
+
+    .hero__note--low {
+      rotate: -2deg;
+
+      @media (width > 62.5rem) {
+        left: 8%;
+        bottom: -2.5rem;
+      }
+    }
+
+    .hero__note--high {
+      max-width: 26ch;
+      margin-left: 15%;
+      rotate: 1.5deg;
+
+      @media (width > 62.5rem) {
+        margin-left: 0;
+        right: 0;
+        top: 64%;
+      }
+    }
+
+    .hero__arrow {
+      display: none;
+
+      @media (width > 62.5rem) {
+        display: block;
+        position: absolute;
+        left: 96%;
+        bottom: 38%;
+        width: 8rem;
+        color: var(--clr-ink-10);
+        rotate: 32deg;
+      }
+    }
+  }
+
+  .pick-section {
+    .pick__header-container {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 3rem;
+      }
+
+      p {
+        max-width: 48ch;
+        font-size: var(--fs-18);
+      }
+    }
+
+    .pick__call-container {
+      display: grid;
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 42fr 58fr;
+        gap: 4rem;
+      }
+    }
+
+    .pick__map-container {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      height: 58svh;
+      background-color: var(--clr-fog-10);
+      background-image: var(--grain);
+      border-bottom: var(--hairline);
+      padding-block: 0.75rem;
+      display: grid;
+      place-items: center;
+      container-type: size;
+
+      @media (width > 62.5rem) {
+        top: 7.5svh;
+        height: 85svh;
+        padding: 0;
+        background: none;
+        border-bottom: none;
+      }
+
+      :global(.coast-map) {
+        width: min(100%, 100cqh * 0.5);
+        height: auto;
+      }
+    }
+
+    .pick__steps-container {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 28svh;
+      padding-top: 26svh;
+      padding-bottom: 20svh;
+
+      @media (width > 62.5rem) {
+        gap: 0;
+        padding-block: 30svh 20svh;
+      }
+    }
+
+    .pick__step-card {
+      display: grid;
+      align-content: start;
+      gap: 0.85rem;
+      padding: 1.5rem;
+      background-color: var(--clr-white-10);
+      border: var(--hairline);
+
+      @media (width > 62.5rem) {
+        align-self: start;
+        min-height: 75svh;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+      }
+
+      h3 {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-28);
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-110);
+        letter-spacing: var(--ls-neg-2);
+
+        @media (width > 62.5rem) {
+          font-size: var(--fs-36);
+        }
+      }
+
+      p {
+        max-width: 44ch;
+      }
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+    }
+  }
+
+  .beaches-section {
+    .beaches__header-container {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 1.5fr 1fr;
+        align-items: end;
+      }
+
+      p {
+        font-size: var(--fs-18);
+
+        @media (width > 62.5rem) {
+          justify-self: end;
+        }
+      }
+    }
+
+    .beaches__asterisk {
+      color: var(--clr-signal-10);
+    }
+
+    .beaches__group-container {
+      & + .beaches__group-container {
+        margin-top: clamp(3rem, 6vw, 5rem);
+      }
+
+      h3 {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.4rem;
+        margin-bottom: 0.75rem;
+      }
+    }
+
+    .beaches__corner-arrow {
+      width: 2.25rem;
+      color: var(--clr-ink-10);
+    }
+
+    .beaches__rows-container {
+      border-top: var(--hairline);
+    }
+  }
+
+  .prices-section {
+    h2 {
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .prices__layout-container {
+      display: grid;
+
+      @media (width > 62.5rem) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 4rem;
+      }
+    }
+
+    .prices-card {
+      background-color: var(--clr-white-10);
+      border: var(--hairline);
+      box-shadow: var(--box-shadow-10);
+    }
+
+    .prices-card__row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding: 1.75rem 1.25rem;
+
+      @media (width > 47.5rem) {
+        padding: 2.25rem 2.5rem;
+      }
+
+      & + .prices-card__row {
+        border-top: var(--hairline);
+      }
+
+      h3 {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-28);
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-110);
+      }
+
+      p {
+        max-width: 40ch;
+        margin-top: 0.35rem;
+      }
+    }
+
+    .prices-card__row--punched {
+      padding-left: 3rem;
+
+      @media (width > 47.5rem) {
+        padding-left: 5rem;
+      }
+    }
+
+    .prices-card__holes {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      translate: 0 -50%;
+      display: grid;
+      gap: 0.45rem;
+
+      @media (width > 47.5rem) {
+        left: 2rem;
+      }
+
+      li {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background-color: var(--clr-fog-10);
+        box-shadow: inset 0 0 0 1px var(--clr-ink-10);
+      }
+    }
+
+    .prices-card__price {
+      display: grid;
+      justify-items: end;
+      text-align: right;
+      margin-top: 0;
+    }
+
+    .prices-card__amount {
+      position: relative;
+      font-family: var(--ff-cabinet);
+      font-size: clamp(var(--fs-44), 5vw, var(--fs-72));
+      font-weight: var(--fw-extrabold);
+      line-height: var(--lh-095);
+      letter-spacing: var(--ls-neg-2);
+    }
+
+    .prices-card__loop {
+      position: absolute;
+      left: -18%;
+      top: 50%;
+      width: 136%;
+      translate: 0 -50%;
+      color: var(--clr-signal-10);
+      pointer-events: none;
+    }
+
+    .prices-card__per {
+      margin-top: 0.6rem;
+      font-size: var(--fs-14);
+      color: var(--clr-grey-10);
+    }
+
+    .prices-card__note {
+      margin-top: 0.5rem;
+      rotate: -3deg;
+    }
+
+    .prices__footer-container {
+      display: grid;
+      gap: 2.5rem;
+      margin-top: clamp(2.5rem, 5vw, 3.5rem);
+
+      @media (width > 47.5rem) {
+        grid-template-columns: auto auto;
+        justify-content: start;
+        align-items: center;
+        gap: 4rem;
+      }
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        margin-top: 0;
+      }
+    }
+
+    .prices__included-container {
+      display: grid;
+      gap: 1.75rem;
+      justify-items: start;
+
+      p {
+        max-width: 44ch;
+        font-size: var(--fs-18);
+      }
+    }
+
+    .prices__snapshot {
+      width: min(16.25rem, 80%);
+      justify-self: center;
+
+      @media (width > 62.5rem) {
+        justify-self: start;
+        margin-left: 1rem;
+      }
+
+      padding: 10px 10px 2rem;
+      background-color: var(--clr-white-10);
+      border: 1px solid rgb(23 25 27 / 0.15);
+      rotate: 4deg;
+
+      img {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+      }
+    }
+  }
+
+  .year-section {
+    h2 {
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .year__chart {
+      figcaption {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-24);
+        font-weight: var(--fw-medium);
+        margin-bottom: 1.5rem;
+      }
+
+      ol {
+        display: grid;
+        gap: 0.35rem;
+
+        @media (width > 47.5rem) {
+          grid-template-columns: repeat(12, 1fr);
+          gap: 0.5rem;
+          height: 16rem;
+          border-bottom: var(--hairline);
+        }
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: 2.75rem 1fr;
+        align-items: center;
+
+        @media (width > 47.5rem) {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr auto;
+          justify-items: center;
+        }
+      }
+    }
+
+    .year__month {
+      font-family: var(--ff-cabinet);
+      font-weight: var(--fw-medium);
+
+      @media (width > 47.5rem) {
+        grid-row: 2;
+        padding-top: 0.5rem;
+        translate: 0 100%;
+      }
+    }
+
+    .year__track {
+      position: relative;
+      height: 1.5rem;
+
+      @media (width > 47.5rem) {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .year__bar {
+      position: absolute;
+      top: 0.2rem;
+      bottom: 0.2rem;
+      left: calc(var(--low) * 70%);
+      width: calc((var(--high) - var(--low)) * 70% + 0.5rem);
+      background-color: var(--clr-signal-10);
+      border-radius: 45% 55% 40% 60% / 30% 40% 35% 45%;
+
+      @media (width > 47.5rem) {
+        top: auto;
+        left: 50%;
+        bottom: calc(var(--low) * 100%);
+        width: 1.5rem;
+        height: calc((var(--high) - var(--low)) * 100% + 0.5rem);
+        translate: -50% 0;
+        border-radius: 40% 60% 45% 55% / 12% 10% 14% 9%;
+      }
+    }
+
+    .year__value {
+      position: absolute;
+      left: calc(100% + 0.5rem);
+      top: 50%;
+      translate: 0 -50%;
+      white-space: nowrap;
+      font-size: var(--fs-14);
+      font-weight: var(--fw-semibold);
+
+      @media (width > 47.5rem) {
+        left: 50%;
+        top: auto;
+        bottom: calc(100% + 0.35rem);
+        translate: -50% 0;
+      }
+    }
+
+    .year__chart-note {
+      max-width: 62ch;
+      margin-top: 1.5rem;
+      font-size: var(--fs-14);
+      color: var(--clr-grey-10);
+
+      @media (width > 47.5rem) {
+        margin-top: 3.5rem;
+      }
+    }
+
+    .year__seasons-container {
+      display: grid;
+      gap: 3rem;
+      margin-top: clamp(4rem, 8vw, 7rem);
+
+      @media (width > 47.5rem) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (width > 62.5rem) {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.5rem;
+      }
+
+      li {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+
+        &:nth-child(even) {
+          @media (width > 62.5rem) {
+            margin-top: 5rem;
+          }
+        }
+      }
+
+      h3 {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-36);
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-095);
+        letter-spacing: var(--ls-neg-2);
+      }
+
+      p:last-child {
+        max-width: 40ch;
+      }
+    }
+
+    .year__wave {
+      height: auto;
+      margin-bottom: 0.5rem;
+      color: var(--clr-ink-10);
+      rotate: -6deg;
+    }
+
+    .year__wave--small {
+      width: 5rem;
+    }
+
+    .year__wave--medium {
+      width: 7rem;
+    }
+
+    .year__wave--big {
+      width: 9rem;
+    }
+
+    .year__season-line {
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      font-size: var(--fs-18);
+    }
+
+    .year__small-print {
+      margin-top: 0.5rem;
+      font-size: var(--fs-14);
+      color: var(--clr-grey-10);
+    }
+  }
+
+  .band-section {
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(4rem, 7vw, 6rem);
+    background-color: var(--clr-signal-10);
+    background-image: var(--grain);
+    border-block: var(--hairline);
+
+    .band__container {
+      display: grid;
+      gap: 2rem;
+      justify-items: start;
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 1.5rem;
+      }
+    }
+
+    h2 {
+      max-width: 22ch;
+      font-family: var(--ff-cabinet);
+      font-size: clamp(var(--fs-32), 4vw, var(--fs-64));
+      font-weight: var(--fw-extrabold);
+      line-height: var(--lh-095);
+      letter-spacing: var(--ls-neg-2);
+    }
+
+    .band__underlined {
+      position: relative;
+      display: block;
+      width: fit-content;
+      padding-bottom: 0.4em;
+    }
+
+    .band__wavy {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      color: var(--clr-white-10);
+    }
+
+    .band__arrow {
+      display: none;
+
+      @media (width > 62.5rem) {
+        display: block;
+        width: 7rem;
+        color: var(--clr-ink-10);
+        rotate: 35deg;
+      }
+    }
+
+    .band__button {
+      background-color: var(--clr-white-10);
+    }
+
+    .band__sticker {
+      position: absolute;
+      top: -4.5rem;
+      right: clamp(1rem, 8vw, 8rem);
+      width: clamp(7.5rem, 12vw, 10rem);
+      height: clamp(7.5rem, 12vw, 10rem);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--clr-white-10);
+      background-color: var(--clr-cobalt-10);
+      background-image: var(--grain);
+      border: var(--hairline);
+      animation: band-sticker-spin 40s linear infinite;
+
+      > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      text {
+        font-family: var(--ff-cabinet);
+        font-size: 14.5px;
+        font-weight: var(--fw-extrabold);
+        letter-spacing: 0.06em;
+        fill: currentColor;
+      }
+    }
+
+    .band__sticker-board {
+      width: 13%;
+      rotate: 30deg;
+    }
+  }
+
+  @keyframes band-sticker-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .questions-section {
+    .questions__container {
+      display: grid;
+      gap: 2rem;
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 1fr 2fr;
+        align-items: start;
+        gap: 3rem;
+      }
+
+      h2 {
+        @media (width > 62.5rem) {
+          position: sticky;
+          top: 2rem;
+        }
+      }
+    }
+
+    .questions__list-container {
+      border-top: var(--hairline);
+    }
+
+    details {
+      background-color: var(--clr-white-10);
+      border: var(--hairline);
+      border-top: none;
+
+      &[open] .questions__icon::after {
+        scale: 1 0;
+      }
+
+      p {
+        max-width: 60ch;
+        padding: 0 1.25rem 1.5rem;
+
+        @media (width > 47.5rem) {
+          padding: 0 1.75rem 1.75rem;
+        }
+      }
+    }
+
+    summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.1rem 0.75rem 1.1rem 1.25rem;
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-20);
+      font-weight: var(--fw-medium);
+      line-height: var(--lh-125);
+      list-style: none;
+      cursor: pointer;
+
+      @media (width > 47.5rem) {
+        padding-left: 1.75rem;
+        font-size: var(--fs-24);
+      }
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover .questions__icon {
+        background-color: var(--clr-signal-10);
+      }
+    }
+
+    .questions__icon {
+      position: relative;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background-color: var(--clr-ink-10);
+      transition: background-color 0.2s ease-out;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 14px;
+        height: 2px;
+        margin: -1px 0 0 -7px;
+        background-color: var(--clr-white-10);
+        transition: scale 0.25s ease-out;
+      }
+
+      &::after {
+        rotate: 90deg;
+      }
+    }
+  }
+
+  .book-section {
+    overflow-x: clip;
+    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+    border-top: var(--hairline);
+    --giant-size: calc(100cqw / var(--giant-width));
+
+    > .wrapper {
+      container-type: inline-size;
+    }
+
+    .book__word {
+      position: relative;
+      z-index: 0;
+      font-family: var(--ff-cabinet);
+      font-size: var(--giant-size);
+      font-weight: var(--fw-extrabold);
+      line-height: 0.8;
+      letter-spacing: var(--ls-neg-2);
+      white-space: nowrap;
+    }
+
+    .book__container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      margin-top: calc(var(--giant-size) * -0.12);
+
+      @media (width > 62.5rem) {
+        grid-template-columns: 35% 1fr;
+      }
+    }
+
+    .book__contacts-container {
+      display: grid;
+      align-content: start;
+      gap: 1.5rem;
+      order: 2;
+      padding-top: 2.5rem;
+
+      @media (width > 62.5rem) {
+        order: 0;
+        padding: calc(var(--giant-size) * 0.4) 2.5rem 0 0;
+      }
+
+      div {
+        display: grid;
+        gap: 0.5rem;
+        justify-items: start;
+      }
+
+      a {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-24);
+        font-weight: var(--fw-medium);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    .book__whatsapp {
+      position: relative;
+    }
+
+    .book__whatsapp-loop {
+      position: absolute;
+      left: -9%;
+      top: 50%;
+      width: 118%;
+      translate: 0 -50%;
+      color: var(--clr-signal-10);
+      pointer-events: none;
+    }
+
+    .book__panel {
+      position: relative;
+      padding: 2.5rem 1.25rem;
+      background-color: var(--clr-signal-10);
+      background-image: var(--grain);
+
+      @media (width > 47.5rem) {
+        padding: 3.5rem 3rem;
+      }
+    }
+
+    .book__board {
+      position: absolute;
+      bottom: -6rem;
+      right: 1rem;
+
+      @media (width > 47.5rem) {
+        top: -8.5rem;
+        bottom: auto;
+        right: 2rem;
+      }
+      width: clamp(3rem, 5vw, 4.5rem);
+      color: var(--clr-ink-10);
+      rotate: 24deg;
+    }
+
+    .book__intro {
+      max-width: 40ch;
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-24);
+      font-weight: var(--fw-medium);
+      line-height: var(--lh-125);
+    }
+  }
+
+  .book__form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+
+    label,
+    legend {
+      display: grid;
+      gap: 0.35rem;
+      font-weight: var(--fw-semibold);
+    }
+
+    input:not([type="radio"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      font: inherit;
+      font-weight: var(--fw-regular);
+      color: var(--clr-ink-10);
+      background-color: var(--clr-white-10);
+      border: var(--hairline);
+      border-radius: 0;
+    }
+
+    fieldset {
+      display: grid;
+      gap: 0.5rem;
+      border: none;
+
+      legend {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .book__radio {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: var(--fw-regular);
+
+      input {
+        width: 1.15rem;
+        height: 1.15rem;
+        accent-color: var(--clr-ink-10);
+      }
+    }
+
+    .book__pair-container {
+      display: grid;
+      gap: 1.25rem;
+
+      @media (width > 47.5rem) {
+        grid-template-columns: 1fr 2fr;
+        align-items: end;
+      }
+    }
+
+    .book__submit {
+      margin-top: 0.75rem;
+      color: var(--clr-white-10);
+      background-color: var(--clr-ink-10);
+      box-shadow: 6px 6px 0 var(--clr-white-10);
+
+      &:hover,
+      &:active {
+        box-shadow: 0 0 0 var(--clr-white-10);
+      }
+
+      &:focus-visible {
+        outline-offset: 10px;
+      }
+    }
+
+    .book__note {
+      font-size: var(--fs-14);
+    }
+  }
+
+  .book-sticky {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 20;
+    padding: 0.65rem 1.1rem 0.7rem;
+    font-size: var(--fs-18);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 0.25s ease-out,
+      translate 0.25s ease-out,
+      visibility 0.25s,
+      transform 0.15s ease-out,
+      box-shadow 0.15s ease-out;
+
+    @media (width > 62.5rem) {
+      display: none;
+    }
+
+    &.is-shown {
+      visibility: visible;
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>

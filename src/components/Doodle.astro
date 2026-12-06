@@ -1,0 +1,38 @@
+---
+import { doodles } from "../data/drawings.js";
+
+const { name, class: className, draw = false, stretch = false } = Astro.props;
+const doodle = doodles[name];
+const fills = { sea: "var(--clr-sea-10)", signal: "var(--clr-signal-10)", ink: "currentColor" };
+---
+
+<svg
+  class:list={["doodle", className]}
+  viewBox={doodle.viewBox}
+  preserveAspectRatio={stretch ? "none" : undefined}
+  aria-hidden="true"
+  focusable="false"
+  data-draw={draw ? "" : undefined}
+>
+  {doodle.fills?.map((shape) => (
+    <path class="doodle__fill" d={shape.d} fill={fills[shape.fill]} />
+  ))}
+  {doodle.strokes.map((stroke) => (
+    <path
+      d={stroke.d}
+      fill="none"
+      stroke="currentColor"
+      stroke-width={stroke.w}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect={stretch ? "non-scaling-stroke" : undefined}
+    />
+  ))}
+</svg>
+
+<style>
+  .doodle {
+    display: block;
+    overflow: visible;
+  }
+</style>

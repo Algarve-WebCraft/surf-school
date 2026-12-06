@@ -1,0 +1,175 @@
+---
+import { coastMap } from "../data/drawings.js";
+
+const { label, atlantic, us } = Astro.props;
+
+const beaches = [
+  { id: "bordeira", name: "Bordeira", x: 244, y: 78, anchor: "end" },
+  { id: "amado", name: "Amado", x: 270, y: 190, anchor: "end" },
+  { id: "cordoama", name: "Cordoama", x: 168, y: 398, anchor: "end" },
+  { id: "beliche", name: "Beliche", x: 20, y: 772, leader: "M114 706Q96 728 78 748" },
+  { id: "tonel", name: "Tonel", x: 92, y: 836, leader: "M160 772Q150 792 136 812" },
+  { id: "mareta", name: "Mareta", x: 196, y: 846, leader: "M199 778Q206 798 214 818" },
+  { id: "zavial", name: "Zavial", x: 382, y: 670, anchor: "middle" },
+];
+---
+
+<svg class="coast-map" viewBox={coastMap.viewBox} role="img" aria-label={label}>
+  <defs>
+    <pattern id="coast-map-hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="11" stroke="var(--clr-sea-10)" stroke-width="5"></line>
+    </pattern>
+  </defs>
+
+  <path d={coastMap.sea} fill="url(#coast-map-hatch)"></path>
+
+  {coastMap.coast.map((stroke) => (
+    <path d={stroke.d} fill="none" stroke="currentColor" stroke-width={stroke.w} stroke-linecap="round" />
+  ))}
+
+  <g transform="translate(60 40) scale(1.1)">
+    <g class="coast-map__swell" data-swell="nw">
+      {coastMap.swellNW.map((line) => (
+        <g class="coast-map__swell-line">
+          <path d={line} class="coast-map__swell-sea" />
+          <path d={line} class="coast-map__swell-ink" />
+        </g>
+      ))}
+    </g>
+  </g>
+
+  <g transform="translate(0 382) scale(0.7)">
+    <g class="coast-map__swell" data-swell="s">
+      {coastMap.swellS.map((line) => (
+        <g class="coast-map__swell-line">
+          <path d={line} class="coast-map__swell-sea" />
+          <path d={line} class="coast-map__swell-ink" />
+        </g>
+      ))}
+    </g>
+  </g>
+
+  <g transform="translate(80 100) scale(0.7)">
+    <g class="coast-map__wind" data-wind="n">
+      {coastMap.windN.map((stroke) => (
+        <path d={stroke.d} stroke-width={stroke.w} />
+      ))}
+    </g>
+  </g>
+
+  <g transform="translate(-63 192) scale(0.8)">
+    <g class="coast-map__wind" data-wind="e">
+      {coastMap.windE.map((stroke) => (
+        <path d={stroke.d} stroke-width={stroke.w} />
+      ))}
+    </g>
+  </g>
+
+  <path class="coast-map__line" d={coastMap.house} transform="translate(-18 192)"></path>
+  <text x="300" y="484">
+    Vila do
+  </text>
+  <text x="300" y="516">
+    Bispo
+  </text>
+  <text class="coast-map__small" x="302" y="546">
+    ({us})
+  </text>
+  <text x="74" y="632">
+    Cabo de São Vicente
+  </text>
+  <text x="190" y="720" text-anchor="middle">
+    Sagres
+  </text>
+  <text x="48" y="470" transform="rotate(-90 48 470)">
+    {atlantic}
+  </text>
+  <path class="coast-map__line" d={coastMap.compass} transform="translate(-550 20)"></path>
+  <text x="40" y="50" text-anchor="middle">
+    N
+  </text>
+
+  {beaches.map((beach) => (
+    <g class="coast-map__beach" data-beach={beach.id}>
+      {beach.leader && <path class="coast-map__line" d={beach.leader} />}
+      <circle cx={coastMap.beaches[beach.id][0]} cy={coastMap.beaches[beach.id][1]} r="6" />
+      <text x={beach.x} y={beach.y} text-anchor={beach.anchor}>
+        {beach.name}
+      </text>
+      <path class="coast-map__loop" d={coastMap.loops[beach.id]} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .coast-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--clr-ink-10);
+    overflow: visible;
+
+    text {
+      font-family: var(--ff-caveat);
+      font-size: 34px;
+      font-weight: var(--fw-medium);
+      fill: currentColor;
+    }
+
+    .coast-map__small {
+      font-size: 28px;
+    }
+
+    .coast-map__line {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .coast-map__swell-sea {
+      fill: none;
+      stroke: var(--clr-sea-10);
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+
+    .coast-map__swell-ink {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    .coast-map__swell,
+    .coast-map__wind {
+      opacity: 0;
+    }
+
+    .coast-map__wind path {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .coast-map__beach {
+      circle {
+        fill: currentColor;
+      }
+    }
+
+    .coast-map__loop {
+      fill: none;
+      stroke: var(--clr-signal-10);
+      stroke-width: 5;
+      stroke-linecap: round;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import "@scripts/beachCall.js";
+</script>

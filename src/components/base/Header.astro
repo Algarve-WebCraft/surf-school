@@ -1,0 +1,302 @@
+---
+import { getLocale, getLocalizedPath, getCurrentPage, useTranslations } from "@i18n/utils";
+import { languages } from "@i18n/ui";
+import Doodle from "../Doodle.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const currentPage = getCurrentPage(locale, Astro.url.pathname);
+
+const navSections = ["pick", "beaches", "prices", "questions"];
+---
+
+<header id="header" class="header">
+  <a href="#skip-link" class="skip-to-content">
+    {t("header.skip")}
+  </a>
+
+  <div class="header__strip">
+    <nav class="wrapper wrapper--wide" aria-label={t("header.languages")}>
+      <ul>
+        {Object.entries(languages).map(([code, language]) => (
+          <li>
+            <a
+              href={getLocalizedPath(code, currentPage)}
+              lang={language.htmlLang}
+              aria-label={language.name}
+              aria-current={code === locale ? "true" : undefined}
+              title={language.name}
+            >
+              {language.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrapper wrapper--wide header__inner-container">
+    <a class="header__logo" href={getLocalizedPath(locale, "home")}>
+      <span class="header__logo-mark">
+        <Doodle name="logo" />
+      </span>
+      <span class="header__logo-text">
+        <span class="header__logo-name">{t("logo.name")}</span>
+        <span class="header__logo-place">{t("logo.place")}</span>
+      </span>
+    </a>
+
+    <nav class="header__nav" aria-label={t("nav.main")}>
+      <ul>
+        {navSections.map((section) => (
+          <li>
+            <a href={`#${section}`}>{t(`nav.${section}`)}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="header__book" href="#book">
+      {t("nav.book")}
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: relative;
+    z-index: 10;
+
+    .header__strip {
+      height: 22px;
+      background-color: var(--clr-signal-10);
+      background-image: var(--grain);
+
+      ul {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        height: 22px;
+        align-items: center;
+      }
+
+      a {
+        display: block;
+        padding-inline: 0.15rem;
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-14);
+        font-weight: var(--fw-extrabold);
+        line-height: 22px;
+        color: var(--clr-ink-10);
+
+        &[aria-current] {
+          text-decoration: underline;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 0.2em;
+        }
+
+        &:hover:not([aria-current]) {
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.2em;
+        }
+      }
+    }
+
+    .header__inner-container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "logo logo"
+        "nav nav"
+        "book book";
+      row-gap: 1.75rem;
+      padding-top: 1.75rem;
+
+      @media (width > 47.5rem) {
+        grid-template-columns: 1.4fr 1fr auto;
+        grid-template-areas: "logo nav book";
+        align-items: start;
+        padding-top: 1.75rem;
+      }
+    }
+
+    .header__logo {
+      grid-area: logo;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      width: fit-content;
+
+      .header__logo-mark {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        background-color: var(--clr-signal-10);
+        background-image: var(--grain);
+        color: var(--clr-ink-10);
+
+        svg {
+          width: 56px;
+        }
+      }
+
+      .header__logo-text {
+        display: grid;
+      }
+
+      .header__logo-name {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-32);
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-095);
+        letter-spacing: var(--ls-neg-2);
+      }
+
+      .header__logo-place {
+        font-size: var(--fs-14);
+        color: var(--clr-grey-10);
+      }
+    }
+
+    .header__nav {
+      grid-area: nav;
+
+      ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
+
+        @media (width > 47.5rem) {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+
+    .header__nav a {
+      position: relative;
+      display: inline-block;
+      padding-block: 0.2rem;
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-18);
+      font-weight: var(--fw-medium);
+      line-height: var(--lh-110);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: -1.15rem;
+        top: 50%;
+        width: 0.85rem;
+        height: 0.22rem;
+        background-color: var(--clr-signal-10);
+        border-radius: 40% 60% 50% 45%;
+        transform: translateY(-50%) rotate(-10deg) scaleX(0);
+        transform-origin: left;
+        transition: transform 0.2s ease-out;
+      }
+
+      &:hover::before,
+      &:focus-visible::before {
+        transform: translateY(-50%) rotate(-10deg) scaleX(1);
+      }
+    }
+
+    .header__book {
+      grid-area: book;
+      position: relative;
+      width: fit-content;
+      height: fit-content;
+      padding-block: 0.2rem;
+      padding-left: 0.85rem;
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-18);
+      font-weight: var(--fw-medium);
+      line-height: var(--lh-110);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background-color: var(--clr-ink-10);
+        transform: translateY(-50%);
+        transition:
+          transform 0.2s ease-out,
+          background-color 0.2s ease-out;
+      }
+
+      &:hover::before,
+      &:focus-visible::before {
+        transform: translateY(-50%) scale(1.4);
+        background-color: var(--clr-signal-10);
+      }
+    }
+  }
+</style>
+
+<script>
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if ((link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      if (link.classList.contains("skip-to-content")) return;
+
+      const url = new URL(link.href);
+      const isSamePage =
+        url.origin === window.location.origin &&
+        normalizePath(url.pathname) === normalizePath(window.location.pathname) &&
+        url.search === window.location.search;
+      if (!isSamePage) return;
+
+      const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+      if (url.hash && !target) return;
+
+      event.preventDefault();
+
+      const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+
+      if (!target) {
+        window.scrollTo({ top: 0, behavior });
+        if (window.location.hash) history.replaceState(history.state, "", url.pathname + url.search);
+        return;
+      }
+
+      target.scrollIntoView({ behavior, block: "start" });
+      history.replaceState(history.state, "", url.hash);
+
+      if (behavior === "smooth") {
+        const settledTop =
+          (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
+          (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+
+        window.addEventListener(
+          "scrollend",
+          () => {
+            const offset = target.getBoundingClientRect().top - settledTop;
+            if (Math.abs(offset) > 1 && Math.abs(offset) < 160) target.scrollIntoView({ behavior, block: "start" });
+          },
+          { once: true },
+        );
+      }
+
+      if (!target.matches("a[href], button, input, select, textarea, [tabindex]"))
+        target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    },
+    { capture: true },
+  );
+
+  function normalizePath(path) {
+    return path.replace(/\/+$/, "") || "/";
+  }
+</script>

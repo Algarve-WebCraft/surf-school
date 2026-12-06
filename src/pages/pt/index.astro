@@ -1,0 +1,266 @@
+---
+import Home from "../../components/pages/Home.astro";
+
+const copy = {
+  meta: {
+    title: "Esquina Surf School, aulas de surf em Vila do Bispo, Algarve",
+    description:
+      "Aulas de surf em grupos pequenos a partir de Vila do Bispo. Vemos a ondulação e o vento todos os dias e levamos-te à costa oeste ou a Sagres, onde estiver a dar.",
+  },
+  hero: {
+    h1Top: "aulas de surf no Algarve",
+    h1Bottom: "(na praia certa)",
+    subline:
+      "Grupos pequenos a partir de Vila do Bispo. Todas as noites vemos a previsão de ondulação e vento e escolhemos a praia do dia seguinte, na costa oeste ou à volta de Sagres, a que for melhor para o teu nível.",
+    button: "marcar uma aula",
+    link: "ver preços",
+    noteOne: {
+      lead: "recebes um WhatsApp",
+      text: "na noite anterior, com a praia e a hora a que te vamos buscar a Vila do Bispo.",
+    },
+    noteTwo: {
+      lead: "treinadores qualificados.",
+      text: "Todos temos o título de treinador do IPDJ que a lei portuguesa exige a quem dá aulas de surf.",
+    },
+  },
+  pick: {
+    heading: "(como escolhemos a praia)",
+    intro:
+      "Vila do Bispo fica mesmo onde a costa faz a esquina. As praias a oeste estão viradas para o Atlântico e apanham ondulação quase todos os dias. A maior parte das praias à volta de Sagres está virada a sul, por isso precisa de mais ondulação, mas fica limpa quando sopra o vento norte. Assim, escolhemos o lado que melhor se adapta ao dia e ao teu nível.",
+    mapLabel:
+      "Mapa desenhado à mão da costa à volta de Vila do Bispo: Bordeira, Amado e Cordoama na costa oeste, o Cabo de São Vicente na esquina, e Beliche, Tonel, Mareta e Zavial à volta de Sagres.",
+    atlantic: "Atlântico",
+    us: "nós",
+    tagsLabel: "Praias que funcionam",
+    steps: [
+      {
+        title: "ondulação pequena de noroeste, vento de leste de manhã",
+        text: "Vamos para oeste. Lá o vento sopra de terra, por isso as ondas ficam limpas. O Amado para a maioria dos grupos, a Cordoama se já apanhas ondas verdes.",
+      },
+      {
+        title: "ondulação grande de noroeste, vento norte forte",
+        text: "A oeste está grande demais e o vento sopra do mar, por isso vamos para Sagres. O Tonel e o Zavial apanham mais ondulação, o Beliche e a Mareta menos. Quando o Tonel está pesado demais para principiantes, levamo-los para o Zavial.",
+      },
+      {
+        title: "vento norte forte, ondulação não muito grande",
+        text: "Ficamos a oeste e procuramos abrigo. O Amado está um pouco mais protegido do vento norte do que a Bordeira e continua a apanhar a ondulação.",
+      },
+      {
+        title: "ondulação de verão muito pequena",
+        text: "A Bordeira apanha ondulação quando tudo o resto está pequeno demais, por isso é normalmente lá que estamos. A outra opção é o Tonel.",
+      },
+      {
+        title: "ondulação de sul ou sueste, com o Levante",
+        text: "O Levante é o vento de leste na costa sul. Com ondulação de sul, as praias viradas a sul são as que funcionam, por isso surfamos no Zavial ou na Mareta. No verão é raro.",
+      },
+    ],
+  },
+  beaches: {
+    heading: "as sete praias que usamos",
+    line: "Três na costa oeste, quatro à volta de Sagres.",
+    labels: { worksOn: "funciona com", cleanWhen: "limpa com", watchOut: "atenção a" },
+    groups: [
+      {
+        label: "costa oeste",
+        beaches: [
+          {
+            id: "bordeira",
+            name: "Praia da Bordeira",
+            tags: ["principiantes em dias pequenos", "surfistas experientes em dias maiores"],
+            text: "Uma praia comprida com muitos picos e uma esquerda junto às arribas. Apanha ondulação quando tudo o resto está pequeno demais, por isso é a nossa praia habitual no verão.",
+            worksOn: "ondulação de noroeste a norte",
+            cleanWhen: "vento de leste",
+            watchOut: "agueiros que puxam para norte, e a foz da ribeira",
+            alt: "A Praia da Bordeira vista de cima: uma praia comprida com linhas de ondas, dunas e um promontório ocre.",
+          },
+          {
+            id: "amado",
+            name: "Praia do Amado",
+            tags: ["todos os níveis"],
+            text: "Bancos de areia que mudam de sítio e picos em A. Está um pouco mais abrigada do vento norte do que a Bordeira. É muito procurada pelas escolas de surf e enche.",
+            worksOn: "ondulação de sudoeste a noroeste",
+            cleanWhen: "vento de leste",
+            watchOut: "rochas no meio da areia, e muita gente",
+            alt: "A Praia do Amado vista de cima, com uma ribeira a atravessar a areia e surfistas na rebentação.",
+          },
+          {
+            id: "cordoama",
+            name: "Praia da Cordoama",
+            tags: ["intermédios"],
+            text: "Mais de um quilómetro de areia com picos ao longo de toda a praia. Puxa a ondulação como um íman, mas não tem abrigo do vento, e é melhor da meia-maré à maré cheia.",
+            worksOn: "ondulação de noroeste",
+            cleanWhen: "vento de leste",
+            watchOut: "rochas escondidas, agueiros e ressaca",
+          },
+        ],
+      },
+      {
+        label: "à volta de Sagres",
+        beaches: [
+          {
+            id: "tonel",
+            name: "Praia do Tonel",
+            tags: ["principiantes em dias pequenos e médios", "intermédios no inverno"],
+            text: "A praia da vila, por baixo da fortaleza, do lado oeste da ponta de Sagres. Funciona com qualquer maré e chega-se lá a pé a partir do centro.",
+            worksOn: "ondulação de oeste e noroeste",
+            cleanWhen: "vento de nordeste",
+            watchOut: "a força das ondas nos dias maiores",
+            alt: "Ondas pequenas na Praia do Tonel ao fim do dia, com alguns surfistas na água.",
+          },
+          {
+            id: "beliche",
+            name: "Praia do Beliche",
+            tags: ["intermédios"],
+            text: "Uma praia por baixo das arribas entre Sagres e o cabo, a que se desce por um caminho íngreme. Está bem abrigada do vento norte forte.",
+            worksOn: "ondulação grande de noroeste, ou de sul com 2 m ou mais",
+            cleanWhen: "vento norte",
+            watchOut: "o wedge, que não é para principiantes",
+          },
+          {
+            id: "mareta",
+            name: "Praia da Mareta",
+            tags: ["principiantes"],
+            text: "A baía de Sagres virada a sul, a praia mais abrigada da vila, com café, casas de banho e nadadores-salvadores no verão.",
+            worksOn: "ondulação de sul ou sueste, ou de noroeste acima de 2 m",
+            cleanWhen: "vento norte",
+            watchOut:
+              "dias sem ondas: com ondulação de noroeste, precisa de mais de 2 m para as ondas chegarem a rebentar",
+          },
+          {
+            id: "zavial",
+            name: "Praia do Zavial",
+            tags: ["principiantes e quem está a evoluir", "surfistas avançados na ponta quando está grande"],
+            text: "A leste de Sagres, um beach break com uma direita por baixo das arribas. É para onde levamos os principiantes quando uma ondulação grande de oeste deixa o Tonel pesado demais.",
+            worksOn: "ondulação de sudoeste a sul, ou de oeste a noroeste acima de 1,5 m",
+            cleanWhen: "vento norte",
+            watchOut: "a força da direita quando está grande",
+            alt: "Três surfistas numa onda a rebentar em frente a uma arriba ocre na Praia do Zavial.",
+          },
+        ],
+      },
+    ],
+  },
+  prices: {
+    heading: "(aulas e preços)",
+    rows: [
+      {
+        name: "aula de grupo",
+        details: "2 horas, até 6 alunos por treinador, o rácio da Federação Portuguesa de Surf para principiantes",
+        price: "55 €",
+        per: "por pessoa",
+      },
+      {
+        name: "curso de 5 aulas",
+        details: "cinco aulas de 2 horas numa semana, sempre com o mesmo treinador",
+        price: "240 €",
+        per: "por pessoa",
+        note: "dá 48 € por aula",
+      },
+      { name: "aula privada", details: "2 horas, tu e um treinador", price: "150 €" },
+    ],
+    included: "Está sempre incluído: prancha, fato, leash, seguro e a viagem a partir de Vila do Bispo.",
+    button: "marcar uma aula",
+    vanAlt: "Pranchas de surf presas no tejadilho de um carro.",
+  },
+  year: {
+    heading: "(o ano no mar)",
+    stripTitle: "temperatura do mar em Sagres, °C",
+    months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    decimal: ",",
+    stripNote:
+      "Médias mensais. Duas bases de dados climáticos diferem até 1,5 °C, por isso damos intervalos. A costa oeste é mais fria no verão: em Aljezur o mar pode estar a 16–19 °C mesmo em agosto.",
+    seasons: [
+      {
+        months: "jun–set",
+        pull: "ondas pequenas, boas para a primeira vez",
+        text: "As ondulações mais pequenas do ano. A costa oeste ainda pode ter ondas de 2–4 pés enquanto a costa sul está muitas vezes sem ondas. A partir de julho vais usar um fato 3/2.",
+      },
+      {
+        months: "set–nov",
+        pull: "ondulação limpa de noroeste",
+        text: "Ondulação constante e limpa, a melhor altura para quem está a evoluir e para intermédios. Muita gente diz que o outono é a melhor altura do ano por cá.",
+      },
+      {
+        months: "dez–fev",
+        pull: "os meses grandes",
+        text: "As maiores ondulações. A costa oeste é para intermédios e acima, e os principiantes surfam na costa sul e à volta de Sagres. Temos botas, capuzes e luvas se sentires frio.",
+      },
+      {
+        months: "mar–mai",
+        pull: "ondulação média, menos vento",
+        text: "Uma boa altura para voltar e evoluir.",
+      },
+    ],
+    seasonLine: "A época balnear oficial nas sete praias vai de 1 de junho a 30 de setembro.",
+    smallPrint: "Os conselhos sobre fatos são o que é habitual por cá, não um guia oficial.",
+  },
+  band: {
+    lead: "primeira vez numa prancha?",
+    rest: "começa com uma aula de grupo",
+    button: "marcar uma aula",
+    sticker: "Vila do Bispo, entre duas costas ✶ ",
+  },
+  questions: {
+    heading: "(perguntas)",
+    items: [
+      {
+        question: "A que praia vamos?",
+        answer:
+          "Decidimos na noite anterior a partir da previsão de ondulação e vento e depois mandamos-te a praia e a hora a que te vamos buscar. É quase sempre uma das sete acima.",
+      },
+      {
+        question: "A água é fria?",
+        answer:
+          "O mar em Sagres anda pelos 15–17 °C no inverno e pelos 19–21 °C no fim do verão, e a costa oeste é mais fria no verão. Tens um fato para a altura do ano e, no inverno, botas, capuz e luvas se quiseres.",
+      },
+      {
+        question: "E se o mar estiver grande demais?",
+        answer:
+          "Nunca damos aulas quando o IPMA tem um aviso de agitação marítima. Normalmente há uma praia abrigada ali ao lado, e se não houver, passamos a tua aula para outro dia ou devolvemos-te o dinheiro.",
+      },
+      {
+        question: "O que querem dizer as bandeiras da praia?",
+        answer:
+          "Verde: podes tomar banho. Amarela: fica à beira da água, sem nadar. Vermelha: não entres na água. Xadrez preto e branco: não há nadador-salvador de serviço neste momento. Uma bandeira vermelha por cima de uma amarela marca a zona vigiada pelos nadadores-salvadores.",
+      },
+      {
+        question: "O que devo levar?",
+        answer:
+          "Fato de banho para vestir por baixo do fato de surf, uma toalha, protetor solar e água. Nós levamos o resto.",
+      },
+    ],
+  },
+  book: {
+    word: "reservar",
+    wordWidth: 3.85,
+    emailLabel: "email",
+    meetLabel: "onde nos encontrar",
+    hours: "Respondemos todos os dias, das 9:00 às 19:00.",
+    intro: "Diz-nos quando estás cá e confirmamos a praia, a hora e como pagar.",
+    fields: {
+      name: "O teu nome",
+      email: "Email",
+      phone: "Telefone ou WhatsApp (opcional)",
+      lesson: "Aula",
+      lessonPlaceholder: "escolhe uma aula",
+      level: "Já fizeste surf?",
+      people: "Quantas pessoas são?",
+      days: "Em que dias estás cá?",
+      message: "Há alguma coisa que devamos saber? (opcional)",
+    },
+    lessons: ["aula de grupo", "curso de 5 aulas", "aula privada"],
+    levels: ["nunca", "algumas vezes na espuma", "já apanho ondas verdes"],
+    button: "enviar pedido de reserva",
+    errors: {
+      name: "Escreve o teu nome.",
+      email: "Escreve um email para onde possamos responder.",
+      days: "Diz-nos que dias estás cá.",
+      lesson: "Escolhe uma aula.",
+    },
+    note: "Não pagas nada agora. Respondemos no prazo de um dia.",
+  },
+  sticky: "marcar uma aula",
+};
+---
+
+<Home copy={copy} />

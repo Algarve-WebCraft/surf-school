@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import Doodle from "./Doodle.astro";
+
+const { beach, labels, image, crop } = Astro.props;
+const facts = [
+  { label: labels.worksOn, text: beach.worksOn },
+  { label: labels.cleanWhen, text: beach.cleanWhen },
+  { label: labels.watchOut, text: beach.watchOut },
+];
+---
+
+<article class:list={["beach-row", { "beach-row--photo": image }]}>
+  {image && (
+    <Image
+      src={image}
+      alt={beach.alt}
+      class:list={["beach-row__photo", crop && `beach-row__photo--${crop}`]}
+      format="webp"
+      layout="full-width"
+    />
+  )}
+  <div class="wrapper wrapper--wide">
+    <div class="beach-row__content-container" data-animate="slide-up">
+      <div class="beach-row__intro-container">
+        <h4>
+          <span>{beach.name}</span>
+          {!image && <Doodle name="loop" stretch class="beach-row__loop" />}
+        </h4>
+        <ul>
+          {beach.tags.map((tag) => (
+            <li class="cmp-tag">{tag}</li>
+          ))}
+        </ul>
+        <p>{beach.text}</p>
+      </div>
+      <dl>
+        {facts.map((fact) => (
+          <div>
+            <dt class="cmp-tag">{fact.label}</dt>
+            <dd>{fact.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</article>
+
+<style>
+  .beach-row {
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(0);
+    padding-block: clamp(2rem, 3.5vw, 3rem);
+    background-color: var(--clr-white-10);
+    border-bottom: var(--hairline);
+
+    .beach-row__photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: calc(clamp(2rem, 3.5vw, 3rem) * -1);
+      margin-bottom: 1.75rem;
+
+      @media (width > 37.5rem) {
+        aspect-ratio: 21 / 9;
+      }
+
+      @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        height: 100vh;
+        margin: 0;
+        aspect-ratio: auto;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-out;
+      }
+
+      &.beach-row__photo--lower {
+        object-position: 50% 100%;
+
+        @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+          top: -100vh;
+          height: 200vh;
+        }
+      }
+
+      &.beach-row__photo--upper {
+        object-position: 50% 15%;
+
+        @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+          left: -20vw;
+          width: 240vw;
+          max-width: none;
+          height: 240vh;
+          object-position: 0 0;
+        }
+      }
+    }
+
+    .beach-row__content-container {
+      display: grid;
+      gap: 1.75rem;
+
+      @media (width > 62.5rem) {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 2fr);
+        gap: 3rem;
+      }
+    }
+
+    .beach-row__intro-container {
+      display: grid;
+      align-content: start;
+      gap: 0.85rem;
+
+      h4 {
+        position: relative;
+        width: fit-content;
+        font-family: var(--ff-cabinet);
+        font-size: clamp(var(--fs-32), 3.4vw, var(--fs-48));
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-095);
+        letter-spacing: var(--ls-neg-2);
+      }
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      p {
+        max-width: 46ch;
+      }
+    }
+
+    .beach-row__loop {
+      position: absolute;
+      inset: -0.55em -0.6em -0.45em -0.5em;
+      width: calc(100% + 1.1em);
+      height: calc(100% + 1em);
+      color: var(--clr-signal-10);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.6s ease-in-out;
+      pointer-events: none;
+    }
+
+    dl {
+      display: grid;
+      gap: 1.25rem;
+
+      @media (width > 47.5rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+      }
+
+      div {
+        display: grid;
+        align-content: start;
+      }
+
+      dd {
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid currentColor;
+      }
+    }
+
+    &:hover :global(.beach-row__loop) {
+      clip-path: inset(0 0 0 0);
+    }
+
+    &.beach-row--photo {
+      @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+        transition: color 0.2s ease-out;
+      }
+
+      &::before {
+        @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background-color: rgb(23 25 27 / 0.58);
+          opacity: 0;
+          transition: opacity 0.2s ease-out;
+        }
+      }
+
+      &:hover {
+        @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+          color: var(--clr-white-10);
+        }
+
+        &::before,
+        .beach-row__photo {
+          @media (hover: hover) and (pointer: fine) and (width > 62.5rem) {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+</style>

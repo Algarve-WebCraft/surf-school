@@ -1,0 +1,183 @@
+---
+import { getLocale, useTranslations } from "@i18n/utils";
+import { school } from "../../data/school.js";
+import Doodle from "../Doodle.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const navSections = ["pick", "beaches", "prices", "questions"];
+---
+
+<footer id="footer" class="footer-section">
+  <div class="wrapper wrapper--wide">
+    <div class="footer__content-container">
+      <div class="footer__column">
+        <h2>{t("footer.school")}</h2>
+        <address>
+          {school.street}
+          <br />
+          {`${school.postcode} ${school.town}`}
+        </address>
+        <p>
+          <a href={school.whatsappHref} target="_blank" rel="noopener noreferrer">
+            WhatsApp {school.whatsapp}
+          </a>
+          <br />
+          <a href={`mailto:${school.email}`}>{school.email}</a>
+        </p>
+        <p>{t("footer.hours")}</p>
+      </div>
+
+      <nav class="footer__column" aria-label={t("footer.nav")}>
+        <h2>{t("footer.onPage")}</h2>
+        <ul>
+          {navSections.map((section) => (
+            <li>
+              <a href={`#${section}`}>{t(`nav.${section}`)}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <a class="footer__top" href="#">
+        {t("footer.top")}
+      </a>
+    </div>
+
+    <div class="footer__bottom-container">
+      <p>{t("footer.copyright")}</p>
+      <a href={school.instagram} target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+      <a class="footer__credit" href="https://algarvewebcraft.com" rel="nofollow">
+        {t("footer.credit")}
+        <img
+          src="/assets/logos/algarve-webcraft-logo.webp"
+          width="96"
+          height="94"
+          alt="Algarve WebCraft"
+          loading="lazy"
+        />
+      </a>
+    </div>
+  </div>
+
+  <Doodle name="logo" class="footer__mark" />
+</footer>
+
+<style>
+  .footer-section {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(3rem, 6vw, 5rem);
+    background-color: var(--clr-white-10);
+    border-top: var(--hairline);
+
+    .footer__content-container {
+      display: grid;
+      gap: 2.5rem;
+
+      @media (width > 47.5rem) {
+        grid-template-columns: 1.2fr 1fr auto;
+      }
+    }
+
+    .footer__column {
+      display: grid;
+      align-content: start;
+      gap: 0.85rem;
+
+      h2 {
+        font-family: var(--ff-cabinet);
+        font-size: var(--fs-24);
+        font-weight: var(--fw-extrabold);
+        line-height: var(--lh-110);
+      }
+
+      address {
+        font-style: normal;
+      }
+
+      a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+
+        &:hover {
+          text-decoration-color: var(--clr-signal-10);
+          text-decoration-thickness: 3px;
+        }
+      }
+
+      ul {
+        display: grid;
+        gap: 0.35rem;
+      }
+    }
+
+    .footer__top {
+      width: fit-content;
+      height: fit-content;
+      font-family: var(--ff-cabinet);
+      font-size: var(--fs-24);
+      font-weight: var(--fw-extrabold);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        text-decoration-color: var(--clr-signal-10);
+      }
+    }
+
+    .footer__bottom-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      margin-top: clamp(3rem, 6vw, 5rem);
+      padding-block: 1.25rem;
+      border-top: var(--hairline);
+      font-size: var(--fs-14);
+
+      p {
+        margin-right: auto;
+      }
+
+      a:not(.footer__credit) {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    .footer__credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--clr-grey-10);
+      transition: color 0.2s ease-out;
+
+      img {
+        width: 1.5rem;
+        height: auto;
+      }
+
+      &:hover {
+        color: var(--clr-ink-10);
+      }
+    }
+
+    .footer__mark {
+      position: absolute;
+      right: -3rem;
+      bottom: -4rem;
+      width: 240px;
+      color: var(--clr-ink-10);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+  }
+</style>
