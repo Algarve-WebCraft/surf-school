@@ -24,7 +24,7 @@ export const ui = {
     "footer.hours": "Every day, 9:00 to 19:00",
     "footer.top": "back to top",
     "footer.copyright": "© 2026 Esquina Surf School",
-    "footer.credit": "Website by",
+    "footer.credit": "Website created by",
   },
   pt: {
     "nav.pick": "como escolhemos a praia",
@@ -44,7 +44,7 @@ export const ui = {
     "footer.hours": "Todos os dias, das 9:00 às 19:00",
     "footer.top": "voltar ao topo",
     "footer.copyright": "© 2026 Esquina Surf School",
-    "footer.credit": "Website por",
+    "footer.credit": "Website criado por",
   },
 } as const;
 

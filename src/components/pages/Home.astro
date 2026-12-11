@@ -473,7 +473,7 @@ const structuredData = {
 
       const isShown = pastHero && !onBook;
       sticky.classList.toggle("is-shown", isShown);
-      sticky.toggleAttribute("aria-hidden", !isShown);
+      sticky.setAttribute("aria-hidden", String(!isShown));
       sticky.tabIndex = isShown ? 0 : -1;
     });
 
